@@ -9,9 +9,7 @@ const { t } = useI18n()
       <div class="flex flex-col md:flex-row items-center justify-between gap-4">
         <p class="text-[var(--text-secondary)] text-sm">{{ t('footer.copyright') }}</p>
         <p class="text-[var(--text-secondary)] text-sm flex items-center gap-2">
-          {{ t('footer.madeWith') }}
-          <span class="animate-pulse">❤️</span>
-          &amp; Nuxt 3 + Tailwind CSS
+          {{ t('footer.madeWith') }} Nuxt 3 + Tailwind CSS
         </p>
       </div>
     </div>

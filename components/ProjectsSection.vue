@@ -38,54 +38,77 @@ const handleMouseLeave = (e: MouseEvent) => {
 </script>
 
 <template>
-  <section id="projects" ref="sectionRef" class="section">
+  <section id="projects" ref="sectionRef" class="section bg-transparent relative z-10">
     <div class="container">
-      <div class="text-center mb-12" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
+      <div class="text-center mb-20" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
         <h2 class="section-title gradient-text">{{ t('projects.title') }}</h2>
         <p class="section-subtitle">{{ t('projects.subtitle') }}</p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" style="perspective: 1000px">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 pb-20" style="perspective: 1500px">
         <div
           v-for="(project, idx) in (tm('projects.items') as any[])"
           :key="project.title"
-          class="glass-strong rounded-3xl p-8 relative overflow-hidden group cursor-pointer text-center"
-          style="transform-style: preserve-3d; transition: transform 0.3s ease, box-shadow 0.3s ease"
-          :class="visible ? `animate-[fadeInUp_0.7s_${idx * 0.15 + 0.1}s_ease-out_both]` : 'opacity-0'"
+          class="glass-strong rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden group cursor-pointer text-center md:text-left flex flex-col justify-between"
+          :class="[
+            visible ? `animate-[fadeInUp_0.7s_${idx * 0.15 + 0.1}s_ease-out_both]` : 'opacity-0',
+            idx === 0 ? 'md:col-span-2 lg:col-span-2' : ''
+          ]"
+          style="transform-style: preserve-3d; transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1)"
           @mousemove="handleMouseMove"
           @mouseleave="handleMouseLeave"
         >
-          <!-- Hover glow -->
-          <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div :class="idx === 0 ? 'md:flex md:gap-12 md:items-center' : ''">
+            <div :class="idx === 0 ? 'md:flex-1' : ''">
+              <!-- Colored glow shadow -->
+              <div 
+                class="absolute -inset-1 rounded-[2.5rem] bg-gradient-to-tr opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500"
+                :class="project.type.includes('Enterprise') ? 'from-purple-500 to-pink-500' : project.type.includes('Mobile') ? 'from-green-500 to-emerald-500' : 'from-blue-500 to-cyan-500'"
+              />
 
-          <!-- Badge -->
-          <div
-            :class="`inline-flex px-4 py-1.5 rounded-full text-sm font-semibold mb-4 bg-gradient-to-r ${badgeClass[project.type] ?? 'from-gray-500 to-gray-600'} text-white`"
-            style="transform: translateZ(40px)"
-          >
-            {{ project.type }}
-          </div>
+              <!-- Badge -->
+              <div
+                class="inline-flex glass px-4 py-1.5 rounded-full text-xs font-bold mb-6 text-[var(--text-primary)] border-white/20"
+                style="transform: translateZ(40px)"
+              >
+                <span 
+                  class="w-2 h-2 rounded-full mr-2 bg-gradient-to-r"
+                  :class="project.type.includes('Enterprise') ? 'from-purple-500 to-pink-500' : project.type.includes('Mobile') ? 'from-green-500 to-emerald-500' : 'from-blue-500 to-cyan-500'"
+                />
+                {{ project.type }}
+              </div>
 
-          <h3 class="text-2xl font-bold mb-3 text-[var(--text-primary)] group-hover:text-[var(--primary-light)] transition-colors" style="transform: translateZ(60px)">
-            {{ project.title }}
-          </h3>
+              <h3 
+                class="font-black mb-4 text-[var(--text-primary)] group-hover:gradient-text transition-colors" 
+                :class="idx === 0 ? 'text-4xl md:text-6xl' : 'text-2xl md:text-3xl'"
+                style="transform: translateZ(60px)"
+              >
+                {{ project.title }}
+              </h3>
 
-          <p class="text-[var(--text-secondary)] mb-6 leading-relaxed" style="transform: translateZ(30px)">
-            {{ project.description }}
-          </p>
-
-          <div class="flex flex-wrap gap-2 mb-2 justify-center" style="transform: translateZ(20px)">
-            <span
-              v-for="tech in project.tech"
-              :key="tech"
-              class="px-3 py-1 text-sm rounded-lg bg-[var(--primary)]/20 text-[var(--primary-light)] border border-[var(--primary)]/30"
+              <p 
+                class="text-[var(--text-secondary)] mb-8 leading-relaxed" 
+                :class="idx === 0 ? 'text-lg md:text-xl max-w-xl' : 'text-base'"
+                style="transform: translateZ(30px)"
+              >
+                {{ project.description }}
+              </p>
+            </div>
+            
+            <div 
+              class="flex flex-wrap gap-2 mb-2" 
+              :class="idx === 0 ? 'md:flex-col md:w-fit md:justify-end' : 'justify-center'"
+              style="transform: translateZ(20px)"
             >
-              {{ tech }}
-            </span>
+              <span
+                v-for="tech in project.tech"
+                :key="tech"
+                class="px-4 py-2 text-xs font-bold glass rounded-xl text-[var(--text-primary)]/80 hover:bg-[var(--primary)]/10 whitespace-nowrap"
+              >
+                {{ tech }}
+              </span>
+            </div>
           </div>
-
-          <!-- Deco -->
-          <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-[var(--primary)]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
         </div>
       </div>
     </div>

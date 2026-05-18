@@ -15,9 +15,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <section id="experience" ref="sectionRef" class="section gradient-bg">
+  <section id="experience" ref="sectionRef" class="section bg-transparent relative z-10">
     <div class="container">
-      <div class="text-center mb-16" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
+      <div class="text-center mb-24" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
         <h2 class="section-title gradient-text">{{ t('experience.title') }}</h2>
         <p class="section-subtitle">{{ t('experience.subtitle') }}</p>
       </div>
@@ -25,38 +25,43 @@ onMounted(() => {
       <!-- Timeline -->
       <div class="relative">
         <!-- Center line (desktop) -->
-        <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-[var(--glass-border)] -translate-x-1/2" />
+        <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[var(--glass-border)] to-transparent -translate-x-1/2" />
 
-        <div class="space-y-12 lg:space-y-24">
+        <div class="space-y-16 lg:space-y-32">
           <div
             v-for="(exp, idx) in (tm('experience.items') as any[])"
             :key="exp.company"
-            class="flex items-center gap-8"
+            class="flex items-center gap-12"
             :class="[idx % 2 === 0 ? 'lg:flex-row-reverse' : '', visible ? `animate-[fadeInUp_0.7s_${idx * 0.2 + 0.1}s_ease-out_both]` : 'opacity-0']"
           >
             <!-- Card -->
-            <div class="flex-1 text-center">
-              <div class="glass-strong rounded-2xl p-6 md:p-8 relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
-                <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary)]/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                <div class="inline-flex px-4 py-2 rounded-full bg-[var(--primary)]/20 text-[var(--primary-light)] text-sm font-semibold mb-4">
-                  📅 {{ exp.period }}
+            <div class="flex-1">
+              <div class="glass-strong rounded-[2.5rem] p-10 glass-hover group">
+                <!-- Date floating badge -->
+                <div class="flex justify-between items-start mb-6">
+                  <h3 class="text-2xl md:text-3xl font-black text-[var(--text-primary)]">{{ exp.company }}</h3>
+                  <div class="px-4 py-1.5 glass rounded-full text-xs font-bold text-[var(--primary-light)]">
+                    {{ exp.period }}
+                  </div>
                 </div>
+                
+                <h4 class="text-lg font-bold text-[var(--primary-light)] mb-6 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[var(--primary)]" />
+                  {{ exp.role }}
+                </h4>
+                
+                <p class="text-[var(--text-secondary)] mb-8 leading-relaxed text-base">{{ exp.description }}</p>
 
-                <h3 class="text-xl md:text-2xl font-bold text-[var(--text-primary)] mb-2">{{ exp.company }}</h3>
-                <p class="text-[var(--primary-light)] font-semibold mb-4">{{ exp.role }}</p>
-                <p class="text-[var(--text-secondary)] mb-4 leading-relaxed">{{ exp.description }}</p>
-
-                <ul class="space-y-2 text-center">
-                  <li
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div
                     v-for="(ach, i) in exp.achievements"
                     :key="i"
-                    class="flex items-start gap-2 text-[var(--text-secondary)] justify-center"
+                    class="flex items-start gap-3 p-4 rounded-2xl glass text-[var(--text-secondary)] text-sm leading-relaxed"
                   >
-                    <span class="text-[var(--primary)] mt-1.5 flex-shrink-0">▹</span>
-                    <span class="text-left">{{ ach }}</span>
-                  </li>
-                </ul>
+                    <span class="text-[var(--primary)] mt-1 font-bold">✓</span>
+                    <span>{{ ach }}</span>
+                  </div>
+                </div>
               </div>
             </div>
 

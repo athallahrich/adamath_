@@ -50,49 +50,54 @@ onMounted(() => {
 </script>
 
 <template>
-  <section id="contact" ref="sectionRef" class="section">
+  <section id="contact" ref="sectionRef" class="section bg-transparent relative z-10 pb-32">
     <div class="container">
-      <div class="text-center mb-16" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
+      <div class="text-center mb-20" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
         <h2 class="section-title gradient-text">{{ t('contact.title') }}</h2>
         <p class="section-subtitle">{{ t('contact.subtitle') }}</p>
       </div>
 
-      <div class="max-w-3xl mx-auto">
-        <div class="grid sm:grid-cols-2 gap-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="grid sm:grid-cols-2 gap-8">
           <a
             v-for="(link, idx) in socialLinks"
             :key="link.key"
             :href="link.href"
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
-            class="glass-strong rounded-2xl p-6 flex items-center gap-4 group hover:scale-105 hover:-translate-y-1 transition-all duration-300"
+            class="glass-strong rounded-[2rem] p-8 flex items-center gap-6 group glass-hover"
             :class="visible ? `animate-[fadeInUp_0.7s_${idx * 0.1 + 0.1}s_ease-out_both]` : 'opacity-0'"
           >
             <div
-              :class="`w-14 h-14 rounded-xl bg-gradient-to-br ${link.gradient} flex items-center justify-center text-white shadow-lg`"
+              class="w-16 h-16 rounded-2xl glass flex items-center justify-center text-[var(--text-primary)] group-hover:bg-[var(--primary)]/20 transition-all duration-300"
               v-html="link.icon"
             />
-            <div>
-              <p class="text-[var(--text-secondary)] text-sm">{{ t(`contact.${link.key}`) }}</p>
-              <p class="text-[var(--text-primary)] font-semibold group-hover:text-[var(--primary-light)] transition-colors">
+            <div class="flex-1">
+              <p class="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-widest mb-1">{{ t(`contact.${link.key}`) }}</p>
+              <p class="text-[var(--text-primary)] text-lg font-bold group-hover:gradient-text transition-colors truncate max-w-[180px]">
                 {{ link.label }}
               </p>
             </div>
-            <svg class="w-5 h-5 text-[var(--text-secondary)] ml-auto group-hover:text-[var(--primary)] group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            <div class="w-10 h-10 rounded-full glass flex items-center justify-center group-hover:translate-x-1 transition-all">
+              <svg class="w-4 h-4 text-[var(--text-secondary)] group-hover:text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
           </a>
         </div>
 
-        <!-- Email CTA -->
-        <div class="mt-12 text-center" :class="visible ? 'animate-[fadeInUp_0.7s_0.5s_ease-out_both]' : 'opacity-0'">
-          <p class="text-[var(--text-secondary)] mb-6">athallahrich@gmail.com</p>
-          <a href="mailto:athallahrich@gmail.com" class="btn-primary inline-flex items-center gap-2 text-lg hover:scale-105 transition-transform">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            Say Hello!
-          </a>
+        <!-- Chat CTA -->
+        <div class="mt-20 text-center" :class="visible ? 'animate-[fadeInUp_0.7s_0.5s_ease-out_both]' : 'opacity-0'">
+          <div class="glass-strong rounded-[3rem] p-12 max-w-2xl mx-auto inline-block w-full">
+             <h3 class="text-3xl font-black mb-4 text-[var(--text-primary)]">Let's build something amazing.</h3>
+             <p class="text-[var(--text-secondary)] mb-10 max-w-md mx-auto">I'm currently available for freelance work and full-time opportunities.</p>
+             <a href="mailto:athallahrich@gmail.com" class="btn-primary px-10 py-5 text-xl rounded-2xl hover:scale-105 shadow-2xl shadow-[var(--primary)]/20">
+              <svg class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              {{ t('hero.contact') }}
+            </a>
+          </div>
         </div>
       </div>
     </div>

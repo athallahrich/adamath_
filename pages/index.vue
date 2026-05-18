@@ -9,8 +9,10 @@ useHead({
 
 <template>
   <div class="relative">
-    <!-- Background decoration -->
-    <div class="fixed inset-0 bg-[var(--bg-main)] -z-10 transition-colors duration-300" />
+    <MeshBackground />
+    <ClientOnly>
+      <CustomCursor />
+    </ClientOnly>
 
     <NavBar />
     <LanguageToggle />

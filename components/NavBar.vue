@@ -21,11 +21,16 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 <template>
   <nav
     :class="[
-      'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-      isScrolled ? 'glass py-4' : 'py-6',
+      'fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-4 pt-4',
+      isScrolled ? 'md:pt-4' : 'pt-6',
     ]"
   >
-    <div class="container mx-auto px-6 flex items-center justify-between">
+    <div 
+      :class="[
+        'container mx-auto px-6 py-4 flex items-center justify-between transition-all duration-500',
+        isScrolled ? 'glass rounded-full max-w-5xl shadow-2xl' : 'bg-transparent',
+      ]"
+    >
       <a href="#home" class="text-2xl font-black gradient-text hover:scale-105 transition-transform">MA</a>
 
       <!-- Desktop -->

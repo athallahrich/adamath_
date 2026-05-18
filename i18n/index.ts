@@ -89,7 +89,7 @@ export default defineI18nConfig(() => ({
         instagram: 'Instagram',
       },
       footer: {
-        copyright: '© 2024 Moch. Adam A. All rights reserved.',
+        copyright: '© 2026 Moch. Adam A. All rights reserved.',
         madeWith: 'Made with',
       },
     },
@@ -180,7 +180,7 @@ export default defineI18nConfig(() => ({
         instagram: 'Instagram',
       },
       footer: {
-        copyright: '© 2024 Moch. Adam A. Hak cipta dilindungi.',
+        copyright: '© 2026 Moch. Adam A. Hak cipta dilindungi.',
         madeWith: 'Dibuat dengan',
       },
     },

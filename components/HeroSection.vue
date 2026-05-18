@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import gsap from 'gsap'
+
 const { t, tm } = useI18n()
 
 const displayText = ref('')
@@ -30,76 +32,99 @@ const tick = () => {
   timer = setTimeout(typewriter, isDeleting.value ? 50 : 100)
 }
 
-onMounted(() => tick())
+onMounted(() => {
+  tick()
+  
+  // GSAP Entry
+  gsap.from('.hero-el', {
+    y: 50,
+    opacity: 0,
+    duration: 1.2,
+    stagger: 0.2,
+    ease: 'expo.out',
+    delay: 0.5
+  })
+})
 onUnmounted(() => { if (timer) clearTimeout(timer) })
 </script>
 
 <template>
-  <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-    <!-- Animated blobs -->
-    <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-10 blur-3xl bg-[var(--primary)] animate-float pointer-events-none" />
-    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full opacity-10 blur-3xl bg-purple-500 pointer-events-none" style="animation: float 10s ease-in-out infinite alternate" />
+  <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-32 pb-20 bg-transparent z-10">
+    <ClientOnly>
+      <HeroExperience />
+    </ClientOnly>
+    
+    <div class="container relative">
+        <div class="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-8 w-full max-w-6xl mx-auto">
+          
+          <!-- Left: Photo Card -->
+          <div class="hero-el w-full max-w-sm lg:w-[400px] bg-white rounded-[2rem] p-4 flex flex-col relative overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.3)] shrink-0">
+            <!-- decorative corners (like the image) -->
+            <div class="absolute top-8 left-8 w-4 h-4 border-t-2 border-l-2 border-indigo-100 rounded-tl-sm pointer-events-none z-20"></div>
+            <div class="absolute top-8 right-8 w-4 h-4 border-t-2 border-r-2 border-indigo-100 rounded-tr-sm pointer-events-none z-20"></div>
+            <div class="absolute bottom-8 left-8 w-4 h-4 border-b-2 border-l-2 border-indigo-100 rounded-bl-sm pointer-events-none z-20"></div>
+            <div class="absolute bottom-8 right-8 w-4 h-4 border-b-2 border-r-2 border-indigo-100 rounded-br-sm pointer-events-none z-20"></div>
+            
+            <img
+              src="/images/profile.jpeg"
+              alt="Moch. Adam Athallahrich"
+              class="w-full h-[350px] md:h-[450px] lg:h-[500px] object-cover object-top rounded-2xl relative z-10"
+            >
+          </div>
 
-    <div class="container relative z-10">
-      <div class="text-center max-w-4xl mx-auto flex flex-col items-center">
+          <!-- Right: Info Card -->
+          <div class="hero-el flex-1 w-full bg-[#111827]/50 rounded-[2rem] p-8 md:p-12 border border-white/5 flex flex-col justify-center shadow-[0_0_40px_rgba(0,0,0,0.3)]">
+            
+            <!-- Greeting -->
+            <p class="text-[var(--primary-light)] tracking-widest text-sm md:text-base font-bold uppercase mb-4">
+              {{ t('hero.greeting') }}
+            </p>
 
-        <!-- Profile photo -->
-        <div class="mb-8 hero-photo">
-          <img
-            src="/images/profile.jpeg"
-            alt="Moch. Adam Athallahrich"
-            class="w-36 h-36 rounded-full object-cover object-top border-4 border-[var(--primary)] shadow-[0_0_30px_rgba(99,102,241,0.4),0_20px_50px_rgba(0,0,0,0.5)]"
-          >
+            <!-- Name -->
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-4 text-white leading-[1.1] tracking-tight">
+              <span class="gradient-text">Moch. Adam Athallahrich</span>
+            </h1>
+
+            <!-- Typewriter -->
+            <div class="mb-8 font-semibold text-lg md:text-xl text-gray-300 flex items-center h-8">
+              {{ displayText }}<span class="inline-block w-0.5 h-6 bg-[var(--primary)] ml-1 animate-pulse" />
+            </div>
+            
+            <!-- Description -->
+            <p class="text-gray-400/90 leading-relaxed mb-10 text-base md:text-lg max-w-2xl">
+              {{ t('hero.description') }}
+            </p>
+
+          </div>
         </div>
 
-        <!-- Greeting -->
-        <p class="text-lg md:text-xl text-[var(--text-secondary)] mb-4 hero-fade-1">
-          {{ t('hero.greeting') }}
-        </p>
-
-        <!-- Name -->
-        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 gradient-text hero-fade-2">
-          {{ t('hero.name') }}
-        </h1>
-
-        <!-- Typewriter -->
-        <div class="h-16 mb-8 flex items-center justify-center hero-fade-3">
-          <span class="text-2xl md:text-4xl font-semibold text-[var(--primary-light)]">
-            {{ displayText }}
-            <span class="inline-block w-1 h-8 md:h-10 bg-[var(--primary)] ml-1 cursor-blink" />
-          </span>
-        </div>
-
-        <!-- Description -->
-        <p class="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto mb-12 leading-relaxed hero-fade-4">
-          {{ t('hero.description') }}
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center hero-fade-5">
-          <a href="#projects" class="btn-primary text-lg">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        <!-- CTA Buttons & Scroll Indicator -->
+        <div class="mt-10 flex flex-col items-center gap-1">
+          <!-- Scroll indicator -->
+          <div class="animate-bounce">
+            <svg class="w-6 h-10 text-[var(--text-secondary)]" fill="none" viewBox="0 0 24 40">
+              <rect x="1" y="1" width="22" height="38" rx="11" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="4" fill="var(--primary)" class="animate-pulse" />
             </svg>
-            {{ t('hero.cta') }}
-          </a>
-          <a href="#contact" class="btn-outline text-lg">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            {{ t('hero.contact') }}
-          </a>
-        </div>
+          </div>
 
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-          <svg class="w-6 h-10 text-[var(--text-secondary)]" fill="none" viewBox="0 0 24 40">
-            <rect x="1" y="1" width="22" height="38" rx="11" stroke="currentColor" stroke-width="2" />
-            <circle cx="12" cy="12" r="4" fill="var(--primary)" class="animate-pulse" />
-          </svg>
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-6 justify-center hero-el">
+            <a href="#projects" class="btn-primary text-lg md:text-xl px-10 py-4 rounded-2xl shadow-xl shadow-[var(--primary)]/30 group flex items-center gap-2">
+              <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+              {{ t('hero.cta') }}
+            </a>
+            <a href="#contact" class="glass px-10 py-4 text-lg md:text-xl font-bold rounded-2xl flex items-center gap-2 hover:bg-white/10 transition-all">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              {{ t('hero.contact') }}
+            </a>
+          </div>
         </div>
       </div>
-    </div>
   </section>
 </template>
 
