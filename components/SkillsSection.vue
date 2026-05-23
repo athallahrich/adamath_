@@ -1,28 +1,15 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
+import { usePortfolioStore } from '~/stores/portfolio'
+import { computed } from 'vue'
 
-const skillsData = {
-  languages: [
-    { name: 'JavaScript', icon: '⚡' }, { name: 'PHP', icon: '🐘' },
-    { name: 'Java', icon: '☕' }, { name: 'HTML', icon: '🌐' }, { name: 'CSS', icon: '🎨' },
-  ],
-  frameworks: [
-    { name: 'Vue.js', icon: '💚' }, { name: 'Nuxt.js', icon: '💎' },
-    { name: 'React', icon: '⚛️' }, { name: 'jQuery', icon: '📜' },
-    { name: 'CodeIgniter', icon: '🔥' }, { name: 'Flutter', icon: '🦋' },
-  ],
-  styling: [
-    { name: 'Tailwind CSS', icon: '🌊' }, { name: 'Bootstrap', icon: '🅱️' },
-    { name: 'Bulma', icon: '🎯' }, { name: 'Buefy', icon: '🍃' }, { name: 'Material UI', icon: '🎪' },
-  ],
-  tools: [
-    { name: 'Git', icon: '📦' }, { name: 'Node.js', icon: '🟢' }, { name: 'XML', icon: '📱' },
-  ],
-}
+const { locale } = useI18n()
+const portfolioStore = usePortfolioStore()
 
-const allSkills = Object.values(skillsData).flat()
-const marqueeItems = [...allSkills, ...allSkills]
+const data = computed(() => portfolioStore.portfolioData?.[locale.value]?.skills || { categories: {}, items: {} })
+
+const allSkills = computed(() => Object.values(data.value.items || {}).flat())
+const marqueeItems = computed(() => [...allSkills.value, ...allSkills.value])
 
 const sectionRef = ref<HTMLElement | null>(null)
 const visible = ref(false)
@@ -40,8 +27,8 @@ onMounted(() => {
   <section id="skills" ref="sectionRef" class="section bg-transparent relative z-10">
     <div class="container">
       <div class="text-center mb-12" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
-        <h2 class="section-title gradient-text">{{ t('skills.title') }}</h2>
-        <p class="section-subtitle">{{ t('skills.subtitle') }}</p>
+        <h2 class="section-title gradient-text">{{ data.title }}</h2>
+        <p class="section-subtitle">{{ data.subtitle }}</p>
       </div>
 
       <!-- Marquee -->
@@ -65,7 +52,7 @@ onMounted(() => {
       <!-- Categories -->
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div
-          v-for="(skills, category, idx) in skillsData"
+          v-for="(skills, category, idx) in data.items"
           :key="category"
           class="glass-strong rounded-3xl p-8 glass-hover"
           :class="visible ? `animate-[fadeInUp_0.7s_${idx * 0.1 + 0.2}s_ease-out_both]` : 'opacity-0'"
@@ -73,7 +60,7 @@ onMounted(() => {
           <div class="flex items-center gap-3 mb-6">
             <div class="w-2 h-8 bg-gradient-to-b from-[var(--primary)] to-transparent rounded-full" />
             <h3 class="text-xl font-bold text-[var(--text-primary)] capitalize">
-              {{ t(`skills.categories.${category}`) }}
+              {{ data.categories[category] || category }}
             </h3>
           </div>
           <div class="flex flex-wrap gap-2">

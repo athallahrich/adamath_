@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
+import { usePortfolioStore } from '~/stores/portfolio'
+import { computed } from 'vue'
 
+const { locale, t } = useI18n()
+const portfolioStore = usePortfolioStore()
+
+const data = computed(() => portfolioStore.portfolioData?.[locale.value]?.contact || { links: [] })
 const socialLinks = [
   {
     key: 'email',
@@ -53,15 +58,15 @@ onMounted(() => {
   <section id="contact" ref="sectionRef" class="section bg-transparent relative z-10 pb-32">
     <div class="container">
       <div class="text-center mb-20" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
-        <h2 class="section-title gradient-text">{{ t('contact.title') }}</h2>
-        <p class="section-subtitle">{{ t('contact.subtitle') }}</p>
+        <h2 class="section-title gradient-text">{{ data.title }}</h2>
+        <p class="section-subtitle">{{ data.subtitle }}</p>
       </div>
 
       <div class="max-w-4xl mx-auto">
         <div class="grid sm:grid-cols-2 gap-8">
           <a
-            v-for="(link, idx) in socialLinks"
-            :key="link.key"
+            v-for="(link, idx) in data.links || socialLinks"
+            :key="link.key || link.name"
             :href="link.href"
             :target="link.external ? '_blank' : undefined"
             :rel="link.external ? 'noopener noreferrer' : undefined"
@@ -73,9 +78,9 @@ onMounted(() => {
               v-html="link.icon"
             />
             <div class="flex-1">
-              <p class="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-widest mb-1">{{ t(`contact.${link.key}`) }}</p>
+              <p class="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-widest mb-1">{{ data[link.key] || link.name }}</p>
               <p class="text-[var(--text-primary)] text-lg font-bold group-hover:gradient-text transition-colors truncate max-w-[180px]">
-                {{ link.label }}
+                {{ link.label || link.url }}
               </p>
             </div>
             <div class="w-10 h-10 rounded-full glass flex items-center justify-center group-hover:translate-x-1 transition-all">
@@ -95,7 +100,7 @@ onMounted(() => {
               <svg class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              {{ t('hero.contact') }}
+              {{ portfolioStore.portfolioData?.[locale]?.hero?.contact || t('hero.contact') }}
             </a>
           </div>
         </div>

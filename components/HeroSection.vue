@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import gsap from 'gsap'
+import { usePortfolioStore } from '~/stores/portfolio'
+import { computed, watch } from 'vue'
 
-const { t, tm } = useI18n()
+const { locale } = useI18n()
+const portfolioStore = usePortfolioStore()
+const data = computed(() => portfolioStore.portfolioData?.[locale.value]?.hero || {})
 
 const displayText = ref('')
 const roleIndex = ref(0)
@@ -10,8 +14,8 @@ const isDeleting = ref(false)
 let timer: ReturnType<typeof setTimeout> | null = null
 
 const typewriter = () => {
-  const roles = tm('hero.roles') as string[]
-  const current = roles[roleIndex.value]
+  const roles = data.value.roles || ['Developer']
+  const current = roles[roleIndex.value] || ''
   if (!isDeleting.value) {
     displayText.value = current.slice(0, displayText.value.length + 1)
     if (displayText.value.length === current.length) {
@@ -32,8 +36,16 @@ const tick = () => {
   timer = setTimeout(typewriter, isDeleting.value ? 50 : 100)
 }
 
+watch(data, () => {
+  roleIndex.value = 0
+  displayText.value = ''
+  isDeleting.value = false
+}, { deep: true })
+
 onMounted(() => {
-  tick()
+  if (data.value.roles) {
+    tick()
+  }
   
   // GSAP Entry
   gsap.from('.hero-el', {
@@ -77,12 +89,12 @@ onUnmounted(() => { if (timer) clearTimeout(timer) })
             
             <!-- Greeting -->
             <p class="text-[var(--primary-light)] tracking-widest text-sm md:text-base font-bold uppercase mb-4">
-              {{ t('hero.greeting') }}
+              {{ data.greeting }}
             </p>
 
             <!-- Name -->
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-4 text-white leading-[1.1] tracking-tight">
-              <span class="gradient-text">Moch. Adam Athallahrich</span>
+              <span class="gradient-text">{{ data.name }}</span>
             </h1>
 
             <!-- Typewriter -->
@@ -92,7 +104,7 @@ onUnmounted(() => { if (timer) clearTimeout(timer) })
             
             <!-- Description -->
             <p class="text-gray-400/90 leading-relaxed mb-10 text-base md:text-lg max-w-2xl">
-              {{ t('hero.description') }}
+              {{ data.description }}
             </p>
 
           </div>
@@ -114,13 +126,13 @@ onUnmounted(() => { if (timer) clearTimeout(timer) })
               <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
-              {{ t('hero.cta') }}
+              {{ data.cta }}
             </a>
             <a href="#contact" class="glass px-10 py-4 text-lg md:text-xl font-bold rounded-2xl flex items-center gap-2 hover:bg-white/10 transition-all">
               <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              {{ t('hero.contact') }}
+              {{ data.contact }}
             </a>
           </div>
         </div>

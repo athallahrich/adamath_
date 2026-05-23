@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-const { t, tm } = useI18n()
+import { usePortfolioStore } from '~/stores/portfolio'
+import { computed } from 'vue'
 
+const { locale } = useI18n()
+const portfolioStore = usePortfolioStore()
+
+const data = computed(() => portfolioStore.portfolioData?.[locale.value]?.experience || { items: [] })
 const sectionRef = ref<HTMLElement | null>(null)
 const visible = ref(false)
 
@@ -18,8 +23,8 @@ onMounted(() => {
   <section id="experience" ref="sectionRef" class="section bg-transparent relative z-10">
     <div class="container">
       <div class="text-center mb-24" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
-        <h2 class="section-title gradient-text">{{ t('experience.title') }}</h2>
-        <p class="section-subtitle">{{ t('experience.subtitle') }}</p>
+        <h2 class="section-title gradient-text">{{ data.title }}</h2>
+        <p class="section-subtitle">{{ data.subtitle }}</p>
       </div>
 
       <!-- Timeline -->
@@ -29,7 +34,7 @@ onMounted(() => {
 
         <div class="space-y-16 lg:space-y-32">
           <div
-            v-for="(exp, idx) in (tm('experience.items') as any[])"
+            v-for="(exp, idx) in data.items"
             :key="exp.company"
             class="flex items-center gap-12"
             :class="[idx % 2 === 0 ? 'lg:flex-row-reverse' : '', visible ? `animate-[fadeInUp_0.7s_${idx * 0.2 + 0.1}s_ease-out_both]` : 'opacity-0']"

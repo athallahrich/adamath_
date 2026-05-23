@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-const { t, tm } = useI18n()
+import { usePortfolioStore } from '~/stores/portfolio'
+import { computed } from 'vue'
+
+const { locale } = useI18n()
+const portfolioStore = usePortfolioStore()
+
+const data = computed(() => portfolioStore.portfolioData?.[locale.value]?.projects || { items: [] })
 
 const badgeClass: Record<string, string> = {
   'Web Application':    'from-blue-500 to-cyan-500',
@@ -41,13 +47,13 @@ const handleMouseLeave = (e: MouseEvent) => {
   <section id="projects" ref="sectionRef" class="section bg-transparent relative z-10">
     <div class="container">
       <div class="text-center mb-20" :class="visible ? 'animate-[fadeInUp_0.7s_ease-out_both]' : 'opacity-0'">
-        <h2 class="section-title gradient-text">{{ t('projects.title') }}</h2>
-        <p class="section-subtitle">{{ t('projects.subtitle') }}</p>
+        <h2 class="section-title gradient-text">{{ data.title }}</h2>
+        <p class="section-subtitle">{{ data.subtitle }}</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 pb-20" style="perspective: 1500px">
         <div
-          v-for="(project, idx) in (tm('projects.items') as any[])"
+          v-for="(project, idx) in data.items"
           :key="project.title"
           class="glass-strong rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden group cursor-pointer text-center md:text-left flex flex-col justify-between"
           :class="[
